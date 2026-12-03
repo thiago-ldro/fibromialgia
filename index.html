@@ -4,10 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f2ff">
 <title>FibroQuiz — Verdadeiro ou falso?</title>
 <meta name="description" content="Um quiz interativo em português para aprender sobre fibromialgia e reconhecer mitos comuns.">
+<script>try{if(localStorage.getItem("fibroquiz-tema")==="dark")document.documentElement.dataset.theme="dark";}catch{}</script>
 <link rel="stylesheet" href="/style.css"><script defer src="/quiz.js"></script>
 </head>
 <body>
-<header class="header wrap"><a class="brand" href="/" aria-label="FibroQuiz, início"><span class="brand-icon" aria-hidden="true">✦</span>fibro<span>quiz</span></a><div class="header-actions"><button class="quiet" id="sources">Fontes</button><button class="quiet present-trigger" id="open-presentation">Modo apresentação</button></div></header>
+<header class="header wrap"><a class="brand" href="/" aria-label="FibroQuiz, início"><span class="brand-icon" aria-hidden="true">✦</span>fibro<span>quiz</span></a><div class="header-actions"><button class="quiet" id="sources">Fontes</button><button class="quiet present-trigger" id="open-presentation">Modo apresentação</button><button class="theme-switch" id="theme-switch" type="button" role="switch" aria-label="Modo escuro" aria-checked="false"><span aria-hidden="true">☾</span></button></div></header>
 <main class="wrap">
 <section class="hero"><div><p class="label"><span aria-hidden="true">✦</span> Quiz sobre fibromialgia</p><h1>Verdadeiro<br>ou <em>falso?</em></h1><p class="intro">Teste seus conhecimentos e descubra o que a ciência diz sobre a fibromialgia.</p></div>
 <div class="art" aria-hidden="true"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="spark one">✧</span><span class="spark two">✦</span><span class="spark three">✦</span><span class="tile tile-t">✓</span><span class="tile tile-f">×</span></div></section>

@@ -18,6 +18,19 @@ const questions=[
  ['Cuidados','Só medicamentos podem ajudar no controle dos sintomas.',false,'Além dos medicamentos, atividade física adaptada e terapias psicológicas são opções que podem fazer parte do cuidado.', 'treatment']
 ];
 const root=document.querySelector('#game');
+const themeSwitch=document.querySelector('#theme-switch');
+const themeColor=document.querySelector('meta[name="theme-color"]');
+function applyTheme(dark){
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  themeSwitch.setAttribute('aria-checked',String(dark));
+  themeColor.content=dark?'#171023':'#f7f2ff';
+}
+applyTheme(document.documentElement.dataset.theme==='dark');
+themeSwitch.addEventListener('click',()=>{
+  const dark=themeSwitch.getAttribute('aria-checked')==='false';
+  applyTheme(dark);
+  try{localStorage.setItem('fibroquiz-tema',dark?'dark':'light');}catch{}
+});
 const names=document.querySelector('.names');
 const duplicate=names.cloneNode(true);
 duplicate.setAttribute('aria-hidden','true');
