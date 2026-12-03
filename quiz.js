@@ -143,6 +143,20 @@ function showQuestion(focus=false){
   <div id="feedback" aria-live="polite"></div><div id="action"></div>`;
   if(focus) document.querySelector('#claim').focus();
 }
+function mascotReaction(success){
+  return `<div class="mascot-reaction ${success?'mascot-celebrate':'mascot-encourage'}">
+  <svg class="mascot-star" viewBox="0 0 106 106" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mascot-fill" x2=".5" y2="1"><stop stop-color="#f1d4ff"/><stop offset="1" stop-color="#c993ec"/></linearGradient></defs>
+    <ellipse cx="53" cy="94" rx="29" ry="5" fill="#dfc9f0"/>
+    <path d="${success?'M25 63Q13 64 8 52M81 63Q94 61 99 48':'M31 66Q35 77 47 69M75 66Q70 77 59 69'} M42 80L36 92M64 80L71 92" fill="none" stroke="#52216b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M43 15Q53 0 63 15L71 32 90 34Q103 36 94 47L80 60 84 79Q86 94 72 88L53 79 35 88Q21 94 23 79L26 61 12 47Q3 36 17 34L36 32Z" fill="url(#mascot-fill)" stroke="#965ebb" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="34" cy="59" rx="6" ry="4" fill="#f3aacc"/><ellipse cx="72" cy="59" rx="6" ry="4" fill="#f3aacc"/>
+    ${success?'<path d="M33 49Q40 39 47 49M59 49Q66 39 73 49" fill="none" stroke="#4a1d60" stroke-width="3.5" stroke-linecap="round"/><path d="M46 58Q53 61 60 58Q59 71 53 71Q47 71 46 58Z" fill="#4a1d60"/><path d="M9 15v12m-6-6h12M94 7v14m-7-7h14" stroke="#ce820d" stroke-width="2.5" stroke-linecap="round"/>':'<ellipse cx="41" cy="51" rx="3.5" ry="5" fill="#4a1d60"/><ellipse cx="65" cy="51" rx="3.5" ry="5" fill="#4a1d60"/><path d="M48 61Q53 67 58 61M34 44Q39 43 42 40M64 40Q67 43 72 44" fill="none" stroke="#4a1d60" stroke-width="2.7" stroke-linecap="round"/>'}
+  </svg>
+  <p class="mascot-bubble">${success?'Uau, você mandou bem!':'Poxa, não era essa. Vamos entender por quê?'}</p>
+  </div>`;
+}
+
 function answer(value){
   if(answered) return;
   answered=true;
@@ -160,7 +174,7 @@ function answer(value){
   root.querySelector('#score').textContent=score===1?'1 acerto':score+' acertos';
   root.querySelector('.track').setAttribute('aria-valuenow',String(index+1));
   root.querySelector('.fill').style.width=(index+1)/questions.length*100+'%';
-  root.querySelector('#feedback').innerHTML=`<div class="feedback-expand"><div class="feedback-inner"><div class="feedback"><strong>${value===correct?'Você acertou!':correct?'A resposta é verdadeiro.':'A resposta é falso.'}</strong><p>${explanation}</p><a href="${sources[source]}" target="_blank" rel="noopener noreferrer">Ler a fonte</a></div></div></div>`;
+  root.querySelector('#feedback').innerHTML=`<div class="feedback-expand"><div class="feedback-inner">${mascotReaction(value===correct)}<div class="feedback"><strong>${value===correct?'Você acertou!':correct?'A resposta é verdadeiro.':'A resposta é falso.'}</strong><p>${explanation}</p><a href="${sources[source]}" target="_blank" rel="noopener noreferrer">Ler a fonte</a></div></div></div>`;
   root.querySelector('#action').innerHTML=`<div class="actions"><button class="primary" data-next>${index+1===questions.length?'Ver resultado':'Próxima pergunta'}</button></div>`;
   root.querySelector('[data-next]').focus({preventScroll:true});
 }
