@@ -89,7 +89,11 @@ function result(){
   const last=Number(localStorageSafe('get'))||0;
   const best=Math.max(score,last);
   localStorageSafe('set',best);
-  root.innerHTML=`<ol class="steps final-steps" aria-label="Resumo por pergunta">${progressDots()}</ol><div class="result enter"><p class="topic">Quiz concluído</p><h2 tabindex="-1">Você acertou ${score} de ${questions.length}!</h2><p>Seu recorde neste navegador é ${best} de ${questions.length}.</p><div class="share-card"><span class="topic">✦ FibroQuiz</span><strong>${score}/${questions.length}</strong><span>Verdadeiro ou falso sobre fibromialgia</span></div>
+  root.innerHTML=`<ol class="steps final-steps" aria-label="Resumo por pergunta">${progressDots()}</ol><div class="result enter"><p class="topic">Quiz concluído</p><h2 tabindex="-1">Você acertou ${score} de ${questions.length}!</h2><div class="achievement" aria-hidden="true">
+    <span class="achievement-star">✦</span><span class="achievement-star">✧</span>
+    <div class="achievement-ring" style="--score-angle:${score/questions.length*360}deg"><strong>${score}/${questions.length}</strong></div>
+    <span class="achievement-star">✦</span><span class="achievement-star">✧</span>
+  </div><p>Seu recorde neste navegador é ${best} de ${questions.length}.</p>
   <div class="result-actions"><button class="primary" data-share>Compartilhar cartão</button><button class="quiet" data-restart>Jogar novamente</button></div>
   <p class="share-status" role="status"></p></div>
   <article class="report enter" aria-labelledby="report-title">
@@ -124,15 +128,36 @@ function scoreImage(resultScore){
   ctx.textAlign='center';
   ctx.fillStyle='#6a36ac';
   ctx.font='bold 42px system-ui';
-  ctx.fillText('✦  FibroQuiz',540,220);
+  ctx.fillText('✦  FibroQuiz',540,170);
+  const start=-Math.PI/2;
+  const end=start+Math.PI*2*resultScore/questions.length;
+  ctx.lineWidth=24;
+  ctx.lineCap='round';
+  ctx.strokeStyle='#eadbfa';
+  ctx.beginPath();
+  ctx.arc(540,342,122,0,Math.PI*2);
+  ctx.stroke();
+  if(resultScore>0){
+    const ring=ctx.createLinearGradient(440,230,640,454);
+    ring.addColorStop(0,'#b97df2');
+    ring.addColorStop(1,'#7334bb');
+    ctx.strokeStyle=ring;
+    ctx.beginPath();
+    ctx.arc(540,342,122,start,end);
+    ctx.stroke();
+  }
+  ctx.fillStyle='#9b62d1';
+  ctx.font='40px system-ui';
+  ctx.fillText('✦',356,270);
+  ctx.fillText('✧',722,405);
   ctx.fillStyle='#2b1748';
-  ctx.font='bold 156px system-ui';
-  ctx.fillText(`${resultScore}/${questions.length}`,540,410);
+  ctx.font='bold 78px system-ui';
+  ctx.fillText(`${resultScore}/${questions.length}`,540,368);
   ctx.font='36px system-ui';
-  ctx.fillText('Verdadeiro ou falso sobre fibromialgia',540,504);
+  ctx.fillText('Verdadeiro ou falso sobre fibromialgia',540,531);
   ctx.fillStyle='#6a36ac';
   ctx.font='26px system-ui';
-  ctx.fillText('fibromialgia-three.vercel.app',540,558);
+  ctx.fillText('fibromialgia-three.vercel.app',540,581);
   return new File([Uint8Array.from(atob(canvas.toDataURL('image/png').split(',')[1]),char=>char.charCodeAt(0))],'fibroquiz-pontuacao.png',{type:'image/png'});
 }
 
