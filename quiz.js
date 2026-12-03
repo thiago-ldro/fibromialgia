@@ -38,6 +38,23 @@ reducedMotion.addEventListener('change',syncMotion);
 syncMotion();
 const references=document.querySelector('#references');
 document.querySelector('#sources').addEventListener('click',()=>references.showModal());
+const presentation=document.querySelector('#presentation');
+const presentationView=presentation.querySelector('.presentation-view');
+const fullscreen=document.querySelector('#presentation-fullscreen');
+document.querySelector('#open-presentation').addEventListener('click',()=>presentation.showModal());
+fullscreen.hidden=!document.fullscreenEnabled;
+fullscreen.addEventListener('click',async()=>{
+  try{
+    if(document.fullscreenElement===presentationView) await document.exitFullscreen();
+    else await presentationView.requestFullscreen();
+  }catch{fullscreen.hidden=true;}
+});
+document.addEventListener('fullscreenchange',()=>{
+  fullscreen.textContent=document.fullscreenElement===presentationView?'Sair da tela cheia':'Tela cheia';
+});
+presentation.addEventListener('close',()=>{
+  if(document.fullscreenElement===presentationView) void document.exitFullscreen().catch(()=>{});
+});
 let index=0;
 let score=0;
 let answered=false;

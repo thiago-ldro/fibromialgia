@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/style.css"><script defer src="/quiz.js"></script>
 </head>
 <body>
-<header class="header wrap"><a class="brand" href="/" aria-label="FibroQuiz, início"><span class="brand-icon" aria-hidden="true">✦</span>fibro<span>quiz</span></a><button class="quiet" id="sources">Fontes</button></header>
+<header class="header wrap"><a class="brand" href="/" aria-label="FibroQuiz, início"><span class="brand-icon" aria-hidden="true">✦</span>fibro<span>quiz</span></a><div class="header-actions"><button class="quiet" id="sources">Fontes</button><button class="quiet present-trigger" id="open-presentation">Modo apresentação</button></div></header>
 <main class="wrap">
 <section class="hero"><div><p class="label"><span aria-hidden="true">✦</span> Quiz sobre fibromialgia</p><h1>Verdadeiro<br>ou <em>falso?</em></h1><p class="intro">Teste seus conhecimentos e descubra o que a ciência diz sobre a fibromialgia.</p></div>
 <div class="art" aria-hidden="true"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="spark one">✧</span><span class="spark two">✦</span><span class="spark three">✦</span><span class="tile tile-t">✓</span><span class="tile tile-f">×</span></div></section>
@@ -21,4 +21,12 @@
 <div class="bottom"><span>✦ &nbsp; FibroQuiz</span><span>Conteúdo educativo sobre fibromialgia</span></div>
 </main>
 <dialog id="references" aria-labelledby="reference-title"><form method="dialog"><button class="quiet close" aria-label="Fechar fontes">×</button></form><h2 id="reference-title">Fontes do quiz</h2><p>As explicações se baseiam nas orientações destas instituições de saúde.</p><ul><li><a target="_blank" rel="noopener noreferrer" href="https://www.nhs.uk/conditions/fibromyalgia/">NHS · Visão geral da fibromialgia</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.nhs.uk/conditions/fibromyalgia/diagnosis/">NHS · Diagnóstico</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.nhs.uk/conditions/fibromyalgia/treatment/">NHS · Tratamento</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.niams.nih.gov/health-topics/fibromyalgia">NIAMS · Sintomas e tratamento</a></li></ul><p>O quiz tem finalidade educativa. Para avaliar sintomas, procure um profissional de saúde.</p></dialog>
+<dialog class="presentation" id="presentation" aria-labelledby="presentation-title">
+<div class="presentation-view">
+<form method="dialog" class="presentation-controls"><button class="quiet" type="submit" autofocus>Voltar ao quiz</button><button class="quiet" type="button" id="presentation-fullscreen" hidden>Tela cheia</button></form>
+<div class="presentation-copy"><p class="label">✦ FibroQuiz</p><h2 id="presentation-title">Jogue com a turma</h2><p>Abra a câmera do celular e aponte para o QR Code.</p></div>
+<img class="presentation-qr" src="/quiz-qr.png" alt="QR Code para abrir o FibroQuiz" width="888" height="888">
+<a class="presentation-link" href="https://fibromialgia-three.vercel.app/" target="_blank" rel="noopener noreferrer">fibromialgia-three.vercel.app</a>
+</div>
+</dialog>
 </body></html>
