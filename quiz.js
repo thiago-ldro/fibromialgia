@@ -40,21 +40,59 @@ const references=document.querySelector('#references');
 document.querySelector('#sources').addEventListener('click',()=>references.showModal());
 const presentation=document.querySelector('#presentation');
 const presentationView=presentation.querySelector('.presentation-view');
-const fullscreen=document.querySelector('#presentation-fullscreen');
+function bindFullscreen(dialog,view,button){
+  button.hidden=!document.fullscreenEnabled;
+  button.addEventListener('click',async()=>{
+    try{
+      if(document.fullscreenElement===view) await document.exitFullscreen();
+      else await view.requestFullscreen();
+    }catch{button.hidden=true;}
+  });
+  document.addEventListener('fullscreenchange',()=>{
+    button.textContent=document.fullscreenElement===view?'Sair da tela cheia':'Tela cheia';
+  });
+  dialog.addEventListener('close',()=>{
+    if(document.fullscreenElement===view) void document.exitFullscreen().catch(()=>{});
+  });
+}
 document.querySelector('#open-presentation').addEventListener('click',()=>presentation.showModal());
-fullscreen.hidden=!document.fullscreenEnabled;
-fullscreen.addEventListener('click',async()=>{
-  try{
-    if(document.fullscreenElement===presentationView) await document.exitFullscreen();
-    else await presentationView.requestFullscreen();
-  }catch{fullscreen.hidden=true;}
+bindFullscreen(presentation,presentationView,document.querySelector('#presentation-fullscreen'));
+
+const book=document.querySelector('#book');
+const bookView=book.querySelector('.book-view');
+const bookImage=book.querySelector('#book-image');
+const previous=book.querySelector('#book-prev');
+const next=book.querySelector('#book-next');
+const bookPages=['Capa: Fibromialgia, compreender para cuidar','Por que ler esta cartilha?','O que é fibromialgia?','Principais sinais e sintomas','Como cuidar da fibromialgia no dia a dia','Teste seus conhecimentos','Meu plano de autocuidado','Ficha técnica'];
+let bookPage=0;
+
+function turnPage(offset){
+  const target=bookPage+offset;
+  if(target<0||target>=bookPages.length) return;
+  bookPage=target;
+  bookImage.src=`/cartilha/pagina-${bookPage+1}.webp`;
+  bookImage.alt=bookPages[bookPage];
+  book.querySelector('#book-counter').textContent=`Página ${bookPage+1} de ${bookPages.length}`;
+  const active=document.activeElement;
+  previous.disabled=bookPage===0;
+  next.disabled=bookPage===bookPages.length-1;
+  if(active===next&&next.disabled) previous.focus();
+  if(active===previous&&previous.disabled) next.focus();
+}
+previous.addEventListener('click',()=>turnPage(-1));
+next.addEventListener('click',()=>turnPage(1));
+book.addEventListener('keydown',event=>{
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight') return;
+  event.preventDefault();
+  turnPage(event.key==='ArrowLeft'?-1:1);
 });
-document.addEventListener('fullscreenchange',()=>{
-  fullscreen.textContent=document.fullscreenElement===presentationView?'Sair da tela cheia':'Tela cheia';
+document.querySelector('#open-book').addEventListener('click',()=>book.showModal());
+document.querySelector('#presentation-book').addEventListener('click',async()=>{
+  if(document.fullscreenElement===presentationView) await document.exitFullscreen().catch(()=>{});
+  presentation.close();
+  book.showModal();
 });
-presentation.addEventListener('close',()=>{
-  if(document.fullscreenElement===presentationView) void document.exitFullscreen().catch(()=>{});
-});
+bindFullscreen(book,bookView,document.querySelector('#book-fullscreen'));
 let index=0;
 let score=0;
 let answered=false;

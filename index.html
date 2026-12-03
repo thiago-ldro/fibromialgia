@@ -12,6 +12,11 @@
 <section class="hero"><div><p class="label"><span aria-hidden="true">✦</span> Quiz sobre fibromialgia</p><h1>Verdadeiro<br>ou <em>falso?</em></h1><p class="intro">Teste seus conhecimentos e descubra o que a ciência diz sobre a fibromialgia.</p></div>
 <div class="art" aria-hidden="true"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="spark one">✧</span><span class="spark two">✦</span><span class="spark three">✦</span><span class="tile tile-t">✓</span><span class="tile tile-f">×</span></div></section>
 <section class="game" aria-label="Perguntas do quiz"><div id="game"></div></section>
+<section class="book-invite" aria-labelledby="book-invite-title">
+<img src="/cartilha/pagina-1.webp" alt="" width="80" height="117" loading="lazy">
+<div><p class="label">Material de apoio</p><h2 id="book-invite-title">Cartilha sobre fibromialgia</h2><p>Leia ou projete a cartilha ilustrada em sala.</p></div>
+<button class="quiet present-trigger" id="open-book">Apresentar cartilha</button>
+</section>
 <section class="credits" aria-labelledby="credits-title">
 <div class="credits-head"><h2 id="credits-title">Integrantes do projeto</h2><button class="quiet" id="toggle-credits" type="button">Pausar letreiro</button></div>
 <div class="ticker"><div class="ticker-track"><ul class="names">
@@ -24,9 +29,19 @@
 <dialog class="presentation" id="presentation" aria-labelledby="presentation-title">
 <div class="presentation-view">
 <form method="dialog" class="presentation-controls"><button class="quiet" type="submit" autofocus>Voltar ao quiz</button><button class="quiet" type="button" id="presentation-fullscreen" hidden>Tela cheia</button></form>
-<div class="presentation-copy"><p class="label">✦ FibroQuiz</p><h2 id="presentation-title">Jogue com a turma</h2><p>Abra a câmera do celular e aponte para o QR Code.</p></div>
-<img class="presentation-qr" src="/quiz-qr.png" alt="QR Code para abrir o FibroQuiz" width="888" height="888">
-<a class="presentation-link" href="https://fibromialgia-three.vercel.app/" target="_blank" rel="noopener noreferrer">fibromialgia-three.vercel.app</a>
+<div class="presentation-stage">
+<div class="presentation-copy"><p class="label">✦ FibroQuiz · Modo apresentação</p><h2 id="presentation-title">Jogue com<br><em>a turma.</em></h2><p>Abra a câmera do celular e aponte para o QR Code para começar o quiz.</p>
+<button class="quiet" id="presentation-book">Apresentar cartilha</button></div>
+<div class="presentation-code"><img class="presentation-qr" src="/quiz-qr.png" alt="QR Code para abrir o FibroQuiz" width="888" height="888">
+<a class="presentation-link" href="https://fibromialgia-three.vercel.app/" target="_blank" rel="noopener noreferrer">fibromialgia-three.vercel.app</a></div>
+</div>
+</div>
+</dialog>
+<dialog class="presentation book" id="book" aria-labelledby="book-title">
+<div class="book-view">
+<header class="book-toolbar"><h2 id="book-title">Cartilha de fibromialgia</h2><form method="dialog" class="presentation-controls"><button class="quiet" type="button" id="book-fullscreen" hidden>Tela cheia</button><button class="quiet" type="submit" autofocus>Fechar cartilha</button></form></header>
+<div class="book-page"><img id="book-image" src="/cartilha/pagina-1.webp" alt="Capa: Fibromialgia, compreender para cuidar" decoding="async"></div>
+<nav class="book-nav" aria-label="Páginas da cartilha"><button class="quiet" id="book-prev" disabled>Anterior</button><p id="book-counter" role="status">Página 1 de 8</p><button class="quiet" id="book-next">Próxima</button></nav>
 </div>
 </dialog>
 </body></html>
