@@ -42,6 +42,30 @@ let index=0;
 let score=0;
 let answered=false;
 const outcomes=[];
+let round=[];
+
+function shuffleQuestions(){
+  let next;
+  do {
+    next=[...questions];
+    for(let i=next.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [next[i],next[j]]=[next[j],next[i]];
+    }
+  } while (
+    next.every((question,i)=>question===round[i]) ||
+    next.every((question,i)=>i===0||question[2]!==next[i-1][2])
+  );
+  return next;
+}
+
+function startRound(focus=false){
+  round=shuffleQuestions();
+  index=0;
+  score=0;
+  outcomes.length=0;
+  showQuestion(focus);
+}
 
 function progressDots(){
   return questions.map((_,step)=>{
@@ -55,7 +79,7 @@ function progressDots(){
 
 function showQuestion(focus=false){
   answered=false;
-  const [topic,claim]=questions[index];
+  const [topic,claim]=round[index];
   root.innerHTML=`<div class="meta"><span>Pergunta ${index+1} de ${questions.length}</span><span class="score" id="score">${score} acertos</span></div>
   <div class="track" role="progressbar" aria-label="Perguntas respondidas" aria-valuemin="0" aria-valuemax="${questions.length}" aria-valuenow="${index}"><div class="fill" style="width:${index/questions.length*100}%"></div></div>
   <ol class="steps" aria-label="Progresso por pergunta">${progressDots()}</ol>
@@ -67,7 +91,7 @@ function showQuestion(focus=false){
 function answer(value){
   if(answered) return;
   answered=true;
-  const [,,correct,explanation,source]=questions[index];
+  const [,,correct,explanation,source]=round[index];
   outcomes[index]=value===correct;
   if(outcomes[index]) score++;
   root.querySelector('.steps').innerHTML=progressDots();
@@ -200,6 +224,6 @@ root.addEventListener('click',event=>{
     else showQuestion(true);
   }
   if('share' in button.dataset) void shareScore(button);
-  if('restart' in button.dataset){index=0;score=0;outcomes.length=0;showQuestion(true);}
+  if('restart' in button.dataset) startRound(true);
 });
-showQuestion();
+startRound();
