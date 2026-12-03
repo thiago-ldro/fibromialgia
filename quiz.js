@@ -124,7 +124,7 @@ function startRound(focus=false){
 
 function progressDots(){
   return questions.map((_,step)=>{
-    const outcome=outcomes[step];
+    const outcome=outcomes[step]?.correct;
     const state=outcome===true?'hit':outcome===false?'miss':'';
     const current=step===index?' aria-current="step"':'';
     const description=state==='hit'?'acerto':state==='miss'?'erro':step===index?'atual':'pendente';
@@ -161,8 +161,8 @@ function answer(value){
   if(answered) return;
   answered=true;
   const [,,correct,explanation,source]=round[index];
-  outcomes[index]=value===correct;
-  if(outcomes[index]) score++;
+  outcomes[index]={selected:value,correct:value===correct};
+  if(outcomes[index].correct) score++;
   root.querySelector('.steps').innerHTML=progressDots();
   root.querySelectorAll('[data-answer]').forEach(button=>{
     const option=button.dataset.answer==='true';
@@ -178,6 +178,29 @@ function answer(value){
   root.querySelector('#action').innerHTML=`<div class="actions"><button class="primary" data-next>${index+1===questions.length?'Ver resultado':'Próxima pergunta'}</button></div>`;
   root.querySelector('[data-next]').focus({preventScroll:true});
 }
+function renderReview(){
+  const perfect=score===questions.length;
+  const label=value=>value?'Verdadeiro':'Falso';
+  const cards=round.map(([topic,claim,correct,explanation,source],i)=>{
+    const outcome=outcomes[i];
+    if(!perfect&&outcome.correct) return '';
+    return `<li class="review-card">
+      <p class="topic">Pergunta ${i+1} · ${topic}</p>
+      <h3>${claim}</h3>
+      <dl class="review-answers">
+        <div><dt>Você marcou</dt><dd>${label(outcome.selected)}</dd></div>
+        <div><dt>Resposta correta</dt><dd>${label(correct)}</dd></div>
+      </dl>
+      <p>${explanation}</p>
+      <a href="${sources[source]}" target="_blank" rel="noopener noreferrer">Ler a fonte</a>
+    </li>`;
+  }).join('');
+  return `<details class="review">
+    <summary class="quiet">${perfect?'Revisar respostas':'Revisar meus erros'}</summary>
+    <ol aria-label="${perfect?'Todas as respostas':'Perguntas que você errou'}">${cards}</ol>
+  </details>`;
+}
+
 function result(){
   const last=Number(localStorageSafe('get'))||0;
   const best=Math.max(score,last);
@@ -189,6 +212,7 @@ function result(){
   </div><p>Seu recorde neste navegador é ${best} de ${questions.length}.</p>
   <div class="result-actions"><button class="primary" data-share>Compartilhar cartão</button><button class="quiet" data-restart>Jogar novamente</button></div>
   <p class="share-status" role="status"></p></div>
+  ${renderReview()}
   <article class="report enter" aria-labelledby="report-title">
     <p class="topic">Mini relatório</p><h2 id="report-title">Fibromialgia em resumo</h2>
     <dl><div><dt>O que é</dt><dd>É uma condição crônica cujo principal sintoma é a dor em várias partes do corpo. A intensidade dos sintomas pode mudar de um dia para o outro.</dd></div>
